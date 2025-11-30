@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Protocolo 74: Escape del Laboratorio Cifrado</title>
+    
+    <style>
+        /* 🎨 ESTILOS (CSS) - DISEÑO TECNOLÓGICO MEJORADO Y LLAMATIVO */
+        :root {
+            --color-bg-dark: #0a0e14;
+            --color-text-light: #e0e6ed;
+            --color-primary-green: #00ff99; /* Verde Neón */
+            --color-secondary-blue: #00bfff; /* Azul Cielo para detalles */
+            --color-accent-purple: #8a2be2; /* Púrpura para elementos especiales */
+            --color-danger-red: #ff3366; /* Rojo brillante para cerrar/volver */
+            --color-border-subtle: #2d3644;
+            --color-item-bg: #1a202c;
+            --font-tech: 'Roboto Mono', 'Consolas', monospace;
+        }
+
+        body {
+            font-family: var(--font-tech);
+            background: linear-gradient(45deg, var(--color-bg-dark) 0%, #171d2b 100%);
+            color: var(--color-text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at center, rgba(0,255,153,0.05) 0%, transparent 70%),
+                linear-gradient(to right, rgba(0,255,153,0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,255,153,0.08) 1px, transparent 1px);
+            background-size: 30px 30px, 30px 30px;
+            animation: backgroundScan 30s linear infinite;
+        }
+
+        @keyframes backgroundScan {
+            0% { background-position: 0 0; }
+            100% { background-position: 30px 30px; }
+        }
+
+        /* ------------------ BOTÓN VOLVER A INICIO ------------------ */
+        #return-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: var(--color-danger-red);
+            color: var(--color-text-light);
+            border: 2px solid var(--color-danger-red);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255,51,102,0.5);
+            text-transform: uppercase;
+        }
+        #return-btn:hover {
+            background: transparent;
+            box-shadow: 0 0 20px rgba(255,51,102,0.8);
+            transform: scale(1.05);
+            color: var(--color-danger-red);
+        }
+
+        /* ------------------ PANTALLA DE INICIO ------------------ */
+        #start-screen {
+            position: fixed;
+            top: 0; left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(10, 14, 20, 0.98); 
+            display: flex; /* <-- Empieza visible */
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 50; 
+            text-align: center;
+            border-bottom: 5px solid var(--color-primary-green);
+            box-shadow: 0 5px 30px rgba(0,255,153,0.4);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #start-screen h1 {
+            color: var(--color-primary-green);
+            font-size: 4rem;
+            text-shadow: 0 0 20px var(--color-primary-green), 0 0 30px rgba(0,255,153,0.7);
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+            animation: pulsateText 2s infinite alternate;
+        }
+
+        @keyframes pulsateText {
+            from { text-shadow: 0 0 20px var(--color-primary-green), 0 0 30px rgba(0,255,153,0.7); }
+            to { text-shadow: 0 0 25px var(--color-primary-green), 0 0 40px rgba(0,255,153,0.9); }
+        }
+        
+        #start-screen p {
+            max-width: 700px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            color: var(--color-text-light);
+            padding: 0 20px;
+        }
+
+        /* Selector de Dificultad */
+        #difficulty-selector {
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            background: var(--color-item-bg);
+            border-radius: 8px;
+            border: 1px solid var(--color-secondary-blue);
+            box-shadow: 0 0 10px rgba(0,191,255,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #difficulty-selector label {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--color-secondary-blue);
+            text-transform: uppercase;
+        }
+
+        #difficulty-select {
+            padding: 10px;
+            font-size: 1.1rem;
+            background: var(--color-bg-dark);
+            color: var(--color-primary-green);
+            border: 1px solid var(--color-primary-green);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #difficulty-select:hover {
+            box-shadow: 0 0 15px rgba(0,255,153,0.6);
+        }
+
+
+        #start-screen button {
+            background: linear-gradient(90deg, var(--color-primary-green) 0%, var(--color-secondary-blue) 100%); 
+            color: var(--color-bg-dark);
+            padding: 18px 50px;
+            font-size: 1.6rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0,255,153,0.7);
+            text-transform: uppercase;
+        }
+        #start-screen button:hover {
+            background: linear-gradient(90deg, var(--color-secondary-blue) 0%, var(--color-primary-green) 100%);
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 0 25px rgba(0,255,153,0.9), 0 0 40px rgba(0,191,255,0.7);
+        }
+        /* ------------------ FIN PANTALLA DE INICIO ------------------ */
+
+
+        /* 💡 El contenedor del juego (El Laboratorio) */
+        #game-room {
+            width: 900px;
+            height: 600px;
+            position: relative;
+            background-color: #0c121e; /* Fondo más oscuro para el lab */
+            
+            /* Bordes y brillo modernos */
+            border: 2px solid var(--color-primary-green); 
+            box-shadow: 
+                0 0 25px rgba(0,255,153,0.4), 
+                inset 0 0 15px rgba(0,255,153,0.2); 
+            border-radius: 15px;
+            overflow: hidden; /* Para que el grid no se salga */
+
+            /* FONDO TECNOLÓGICO Y CIBERNÉTICO */
+            background-image: 
+                linear-gradient(to right, rgba(0,255,153,0.15) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,255,153,0.15) 1px, transparent 1px);
+            background-size: 40px 40px; 
+            display: none; /* Empieza oculto */
+            animation: scanlines 0.5s infinite steps(1) alternate;
+        }
+
+        @keyframes scanlines {
+            from { background-position: 0 0; }
+            to { background-position: 0 1px; }
+        }
+
+        /* Título del juego */
+        #game-room h2 {
+            color: var(--color-primary-green); 
+            text-align: center;
+            border-bottom: 2px dashed rgba(0,255,153,0.5);
+            padding-bottom: 15px;
+            font-size: 2.2rem;
+            margin-top: 20px;
+            text-shadow: 0 0 15px rgba(0,255,153,0.8);
+            letter-spacing: 2px;
+        }
+
+        /* Objetos Interactivos */
+        .item {
+            position: absolute;
+            cursor: pointer;
+            width: 170px;
+            height: 110px;
+            background: linear-gradient(135deg, var(--color-item-bg) 0%, #2a3447 100%);
+            color: var(--color-text-light);
+            border: 2px solid var(--color-border-subtle);
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+            font-size: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.4;
+            z-index: 2; 
+            text-transform: uppercase;
+            box-shadow: 0 0 8px rgba(0,191,255,0.2);
+        }
+        
+        .item:hover { 
+            background: linear-gradient(135deg, #2a3447 0%, var(--color-item-bg) 100%);
+            transform: scale(1.07) translateY(-5px);
+            box-shadow: 0 0 20px var(--color-secondary-blue), 0 0 30px rgba(0,191,255,0.5); 
+            border-color: var(--color-secondary-blue);
+        }
+        
+        .item span {
+            font-size: 3rem; 
+            display: block;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.5)); /* Brillito para los iconos */
+        }
+
+        /* Posicionamiento y Emojis de los objetos */
+        #pizarra { top: 70px; left: 80px; }
+        #computadora { top: 380px; left: 80px; }
+        #matraz { bottom: 70px; right: 280px; }
+        #candado { top: 170px; right: 120px; }
+        #puerta { 
+            top: 100px; right: 50px; 
+            width: 120px; height: 400px; 
+            background-color: #3b4554; 
+            border: 3px solid var(--color-border-subtle); 
+            box-shadow: 0 0 10px rgba(255,255,255,0.1); /* Efecto más sutil para la puerta */
+        }
+        #puerta span { font-size: 3.5rem; }
+
+        /* Ventana Modal (El Pop-up de preguntas) */
+        #modal {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95); 
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            animation: modalPopIn 0.3s ease-out forwards;
+        }
+
+        @keyframes modalPopIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        #modal-content {
+            background: linear-gradient(160deg, #1f2a3a 0%, #10151c 100%);
+            padding: 50px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 550px;
+            color: var(--color-text-light);
+            border: 2px solid var(--color-accent-purple); 
+            box-shadow: 0 0 30px rgba(138,43,226,0.6), inset 0 0 10px rgba(138,43,226,0.3);
+            position: relative;
+        }
+
+        #modal-content h2 {
+            color: var(--color-secondary-blue);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--color-secondary-blue);
+        }
+
+        #modal-content p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        input { 
+            padding: 15px; 
+            font-size: 1.1rem; 
+            margin-top: 20px; 
+            width: 70%; 
+            background: var(--color-bg-dark);
+            color: var(--color-primary-green); 
+            border: 1px solid var(--color-border-subtle);
+            border-radius: 6px;
+            text-align: center;
+            outline: none;
+            box-shadow: inset 0 0 8px rgba(0,255,153,0.3);
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            border-color: var(--color-primary-green);
+            box-shadow: inset 0 0 15px rgba(0,255,153,0.6), 0 0 10px rgba(0,255,153,0.5);
+        }
+
+        button { 
+            padding: 12px 25px; 
+            font-size: 1.1rem; 
+            margin: 15px 10px 0; 
+            cursor: pointer; 
+            background: var(--color-primary-green); 
+            color: var(--color-bg-dark);
+            border: none; 
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0,255,153,0.4);
+        }
+        button:hover { 
+            background: var(--color-secondary-blue); 
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0,191,255,0.6);
+        }
+        
+        .close-btn { 
+            background: var(--color-danger-red); 
+            box-shadow: 0 0 10px rgba(255,51,102,0.4);
+        }
+        .close-btn:hover { 
+            background: #ff6699; 
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(255,51,102,0.6);
+        }
+
+        #feedback { 
+            font-weight:bold; 
+            height: 25px; 
+            margin-top: 20px;
+            font-size: 1.1em;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+        } 
+        /* Colores específicos para feedback */
+        #feedback.success { color: var(--color-primary-green); text-shadow: 0 0 8px rgba(0,255,153,0.8); }
+        #feedback.error { color: var(--color-danger-red); text-shadow: 0 0 8px rgba(255,51,102,0.8); }
+        #feedback.warning { color: var(--color-secondary-blue); text-shadow: 0 0 8px rgba(0,191,255,0.8); }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <h1>PROTOCOLO 74: CÓDIGO ORGÁNICO</h1>
+        <p>Has sido encerrado en el Laboratorio 74, una instalación de investigación de química avanzada. La única forma de escapar es desbloquear el panel de seguridad principal.</p>
+        
+        <div id="difficulty-selector">
+            <label for="difficulty-select">Selecciona la Dificultad del Protocolo:</label>
+            <select id="difficulty-select">
+                <option value="easy">Fácil (Pista Inmediata)</option>
+                <option value="medium">Medio (Pista Retrasada)</option>
+                <option value="hard">Difícil (Sin Pista)</option>
+            </select>
+        </div>
+
+        <p>Para lograrlo, debes interactuar con los objetos de la habitación y resolver acertijos de **Química Orgánica**. Cada solución correcta te dará una pista numérica para el código maestro.</p>
+        <p>Resuelve los 4 acertijos y usa las pistas en orden (Pista 7, 2, 4, 5) para la Puerta.</p>
+        <button onclick="startGame()">INICIAR PROTOCOLO</button>
+    </div>
+
+    <div id="game-room">
+        <h2>PROTOCOLO 74: CÓDIGO ORGÁNICO</h2>
+        
+        <button id="return-btn" onclick="goToStartScreen()">VOLVER A INICIO</button>
+
+        <div id="pizarra" class="item" onclick="abrirAcertijo('pizarra')">
+            <span>📋</span>
+            Pizarra Digital<br> (Pista 7)
+        </div>
+
+        <div id="computadora" class="item" onclick="abrirAcertijo('computadora')">
+            <span>💻</span>
+            Terminal de Datos<br> (Pista 2)
+        </div>
+        
+        <div id="matraz" class="item" onclick="abrirAcertijo('matraz')">
+            <span>⚗️</span>
+            Reactor Químico<br> (Pista 4)
+        </div>
+
+        <div id="candado" class="item" onclick="abrirAcertijo('candado')">
+            <span>🔏</span>
+            Caja Cifrada<br> (Pista 5)
+        </div>
+
+        <div id="puerta" class="item" onclick="abrirAcertijo('puerta')">
+            <span>🚪</span>
+            SALIDA<br> (Acceso Principal)
+        </div>
+    </div>
+
+    <div id="modal">
+        <div id="modal-content">
+            <h2 id="pregunta-titulo">Título</h2>
+            <p id="pregunta-texto">Texto de la pregunta...</p>
+            
+            <input type="text" id="respuesta-input" placeholder="INGRESE CLAVE QUÍMICA">
+            <br>
+            <button onclick="verificarRespuesta()">VERIFICAR</button>
+            <button class="close-btn" onclick="cerrarModal()">CANCELAR</button>
+            
+            <p id="feedback"></p>
+        </div>
+    </div>
+    
+    <script>
+        /* LOGICA DEL JUEGO (JAVASCRIPT) - Modificada para incluir la Dificultad */
+
+        let objetoActual = "";
+        let intentosFallidos = {}; // Contador de intentos por acertijo
+        let nivelDificultad = 'easy'; // Nivel por defecto
+
+        // Base de datos de los 5 acertijos (DATOS INALTERADOS)
+        const datos = {
+            'pizarra': {
+                titulo: "Pizarra: Cadena Ramificada",
+                texto: "Nombra el siguiente hidrocarburo: 3-metilpentano (Escribe la respuesta sin guiones).",
+                respuesta: "3metilpentano", 
+                pista: "Pista: La cadena principal tiene 5 carbonos. La ramificación está en el carbono 3.",
+                codigoReward: "7",
+                resuelto: false
+            },
+            'computadora': {
+                titulo: "Terminal: Análisis Funcional",
+                texto: "¿Cuál es el nombre de la función química R-CO-R'? (Escribe en singular).",
+                respuesta: "cetona",
+                pista: "Pista: El grupo carbonilo está en medio de dos grupos alquilo.",
+                codigoReward: "2",
+                resuelto: false
+            },
+            'matraz': {
+                titulo: "Reactor: Isomería Geométrica",
+                texto: "¿Cuántos isómeros geométricos (cis/trans) puede tener el 2-buteno?",
+                respuesta: "2",
+                pista: "Pista: Es uno cis y uno trans.",
+                codigoReward: "4",
+                resuelto: false
+            },
+            'candado': {
+                titulo: "Caja Cifrada: Masa Molar",
+                texto: "Calcula la masa molar (redondeada) del Etanol (C₂H₅OH). (C=12, H=1, O=16).",
+                respuesta: "46", 
+                pista: "Pista: 2x12 + 6x1 + 1x16.",
+                codigoReward: "5",
+                resuelto: false
+            },
+            'puerta': {
+                titulo: "SALIDA: Código Maestro",
+                texto: "Introduce el código de 4 dígitos en el orden de los acertijos: Pizarra, Computadora, Matraz, Caja Cifrada.",
+                respuesta: "7245", 
+                pista: "Resuelve los otros 4 acertijos primero para obtener los números.",
+                codigoReward: "WIN",
+                resuelto: false
+            }
+        };
+
+        // Función para aplicar el estado visual de los objetos resueltos
+        function applyGameState() {
+            for (const key in datos) {
+                const item = document.getElementById(key);
+                if (item) {
+                    if (datos[key].resuelto) {
+                        item.style.opacity = '0.4'; 
+                        item.style.pointerEvents = 'none';
+                        item.style.boxShadow = 'none'; 
+                        item.style.borderColor = 'var(--color-border-subtle)';
+                    } else {
+                        item.style.opacity = '1';
+                        item.style.pointerEvents = 'auto';
+                        item.style.boxShadow = '0 0 8px rgba(0,191,255,0.2)'; 
+                        item.style.borderColor = 'var(--color-border-subtle)';
+                    }
+                }
+            }
+        }
+        
+        // Función: Vuelve a la pantalla de inicio
+        function goToStartScreen() {
+            document.getElementById('game-room').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'flex';
+            cerrarModal(); 
+        }
+
+        // Función: Inicia el juego
+        function startGame() {
+            // 1. Obtiene la dificultad seleccionada
+            nivelDificultad = document.getElementById('difficulty-select').value;
+            // 2. Reinicia los contadores de intentos para el nuevo juego
+            intentosFallidos = {}; 
+            // 3. Inicia la interfaz
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('game-room').style.display = 'block';
+            applyGameState(); 
+        }
+
+        // Función para abrir la ventana de pregunta 
+        function abrirAcertijo(objeto) {
+            objetoActual = objeto;
+            const data = datos[objeto];
+
+            // Inicializa contador si no existe
+            if (!intentosFallidos[objeto]) {
+                intentosFallidos[objeto] = 0;
+            }
+            
+            // Lógica de la Puerta (Chequeo de pre-requisitos)
+            if(objeto === 'puerta') {
+                const acertijosRequeridos = ['pizarra', 'computadora', 'matraz', 'candado'];
+                const todosResueltos = acertijosRequeridos.every(acertijo => datos[acertijo].resuelto);
+
+                if (!todosResueltos) {
+                    const feedback = document.getElementById('feedback');
+                    feedback.className = 'feedback warning'; 
+                    feedback.innerText = "ADVERTENCIA: Debes resolver los 4 acertijos primero para obtener el código maestro (Pistas 7, 2, 4, 5).";
+                    if (document.getElementById('modal').style.display !== 'flex') {
+                        alert("ADVERTENCIA: Debes resolver los 4 acertijos primero para obtener el código maestro (Pistas 7, 2, 4, 5).");
+                    }
+                    return; 
+                }
+            }
+            
+            // Si ya está resuelto...
+            if (data.resuelto && objeto !== 'puerta') {
+                const feedback = document.getElementById('feedback');
+                feedback.className = 'feedback warning';
+                feedback.innerText = `Este acertijo ya está resuelto. La pista obtenida es: ${data.codigoReward}`;
+                document.getElementById('pregunta-titulo').innerText = data.titulo;
+                document.getElementById('pregunta-texto').innerText = `ACERTIJO RESUELTO. Pista: ${data.codigoReward}`;
+                document.getElementById('respuesta-input').value = "";
+                document.getElementById('respuesta-input').style.display = 'none'; 
+                document.querySelector('#modal-content button:nth-of-type(1)').style.display = 'none'; 
+                document.getElementById('modal').style.display = 'flex';
+                return;
+            }
+
+            // Restablecer estilos de feedback y visibilidad de elementos
+            document.getElementById('feedback').className = '';
+            document.getElementById('respuesta-input').style.display = 'block';
+            document.querySelector('#modal-content button:nth-of-type(1)').style.display = 'inline-block';
+            
+            // Actualizar el HTML del modal
+            document.getElementById('pregunta-titulo').innerText = data.titulo;
+            document.getElementById('pregunta-texto').innerText = data.texto;
+            document.getElementById('respuesta-input').value = "";
+            document.getElementById('feedback').innerText = "";
+            
+            // Mostrar modal
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        // Función para cerrar modal
+        function cerrarModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Función principal: Verificar si el usuario acertó
+        function verificarRespuesta() {
+            const inputUsuario = document.getElementById('respuesta-input').value.toLowerCase().trim().replace(/\s/g, '').replace(/-/g, '');
+            const respuestaCorrecta = datos[objetoActual].respuesta.toLowerCase().trim().replace(/\s/g, '').replace(/-/g, '');
+            const data = datos[objetoActual];
+            const feedback = document.getElementById('feedback');
+
+            if (inputUsuario === respuestaCorrecta) {
+                feedback.className = 'feedback success'; 
+                
+                if (data.codigoReward === "WIN") {
+                    // Ganó el juego: Muestra el mensaje de éxito y cierra el modal.
+                    feedback.innerText = "¡CÓDIGO CORRECTO! [ACCESO CONCEDIDO]. Has logrado escapar del Laboratorio 74.";
+                    setTimeout(() => {
+                        cerrarModal(); 
+                        alert("¡PROTOCOLO FINALIZADO! Has escapado. Presiona 'VOLVER A INICIO' o recarga la página para jugar de nuevo.");
+                        // Para evitar volver al juego ya resuelto, forzamos un reset.
+                        goToStartScreen();
+                        location.reload(); 
+                    }, 1500);
+                } else {
+                    // Acertó una pista
+                    feedback.innerText = "¡CLAVE ACEPTADA! PISTA OBTENIDA: " + data.codigoReward;
+                    datos[objetoActual].resuelto = true; 
+                    intentosFallidos[objetoActual] = 0; // Reinicia el contador para ese acertijo, aunque ya esté resuelto.
+                    // Desactiva visualmente el objeto
+                    const solvedItem = document.getElementById(objetoActual);
+                    if (solvedItem) {
+                        solvedItem.style.opacity = '0.4';
+                        solvedItem.style.pointerEvents = 'none';
+                        solvedItem.style.boxShadow = 'none';
+                        solvedItem.style.borderColor = 'var(--color-border-subtle)';
+                    }
+                }
+            } else {
+                // Respuesta Incorrecta
+                intentosFallidos[objetoActual]++;
+                let mensajePista = "ACCESO DENEGADO. Intenta de nuevo.";
+
+                // Lógica de dificultad para la PISTA
+                if (nivelDificultad === 'easy') {
+                    // Fácil: Muestra la pista inmediatamente.
+                    mensajePista = `ACCESO DENEGADO. ${data.pista}`;
+                } else if (nivelDificultad === 'medium') {
+                    // Medio: Muestra la pista después de 2 intentos.
+                    if (intentosFallidos[objetoActual] >= 2) {
+                        mensajePista = `ACCESO DENEGADO. (Intento ${intentosFallidos[objetoActual]}). PISTA ACTIVADA: ${data.pista}`;
+                    } else {
+                        mensajePista = `ACCESO DENEGADO. (Intento ${intentosFallidos[objetoActual]}).`;
+                    }
+                } else if (nivelDificultad === 'hard') {
+                    // Difícil: Nunca muestra la pista.
+                    mensajePista = `ACCESO DENEGADO. (Intento ${intentosFallidos[objetoActual]}). Sin ayuda adicional.`;
+                }
+
+                feedback.className = 'feedback error'; 
+                feedback.innerText = mensajePista;
+            }
+        }
+    </script>
+</body>
+</html>
